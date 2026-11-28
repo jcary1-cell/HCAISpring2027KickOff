@@ -192,6 +192,19 @@ h1 .ducks { display: inline-flex; gap: .12em; vertical-align: .2em; margin-left:
 .spares .duck { font-size: 1.3rem; }
 .duck-chip { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; font-weight: 600; }
 .duck-chip .duck { font-size: 1.05em; }
+/* Pillar Pond callout */
+.pond-card { --c: var(--dot-4); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: start; padding: 1.25rem 1.4rem; border-radius: 14px; background: linear-gradient(170deg, #D7EEEC, #A9D6D6 60%, #8CC7C9); color: #12233A; }
+.pond-card .eyebrow { color: #12233A; opacity: .75; }
+.pond-card h3 { font-family: var(--f-display); font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; margin: .15rem 0 .4rem; }
+.pond-card a { color: #12233A; font-weight: 700; }
+.pond-card ul { margin: .6rem 0; }
+.pond-card li::marker { color: #12233A; }
+.pond-card .tag { background: rgba(255,255,255,.7); color: #12233A; }
+.pond-copy { display: grid; gap: .25rem; min-width: 0; }
+.pond-tip { font-size: .9rem; }
+.pond-ducks { display: flex; flex-direction: column; gap: .15rem; padding-top: .3rem; }
+.pond-ducks .duck { font-size: 2.6rem; }
+@media (max-width: 560px) { .pond-card { grid-template-columns: minmax(0, 1fr); } .pond-ducks { flex-direction: row; } }
 /* Printables downloads */
 .dl-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: .4rem; }
 .dl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
@@ -399,6 +412,22 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
         <p>A poster with the final pillars across the top and each person's course down the side. Everyone sticks one of their ducks wherever their course hits a pillar. You'll see the program's strengths and gaps in five minutes. <b>Leave every wall up.</b> Lunch and the Canvas hour both build on it.</p>
       </div></li>
     </ol>
+
+    <div class="pond-card">
+      <div class="pond-ducks" aria-hidden="true"><svg class="duck" style="color:#5FC0CC"><use href="#duck"/></svg><svg class="duck" style="color:#B5D648"><use href="#duck"/></svg><svg class="duck" style="color:#EE8FB4"><use href="#duck"/></svg></div>
+      <div class="pond-copy">
+        <span class="eyebrow">Running alongside · digital capture</span>
+        <h3>Pillar Pond</h3>
+        <p>The wall stays the main event. One CTL scribe sits at a laptop and mirrors it in <a href="pillar-pond/" target="_blank" rel="noopener">Pillar Pond</a> as the room works:</p>
+        <ul>
+          <li><b>Cluster it →</b> type each named cluster in as a pillar.</li>
+          <li><b>Duck vote →</b> tap each person's duck to match the votes on the wall.</li>
+          <li><b>Tight / Loose →</b> add each group's sticky notes as lily pads.</li>
+          <li><b>Course map →</b> tap the squares to match the ducks on the poster.</li>
+        </ul>
+        <p class="pond-tip"><span class="tag">Before the day</span> Open Pillar Pond on the scribe's laptop and hit <b>Start fresh</b> to clear the sample pillars. Type in the real course titles too.</p>
+      </div>
+    </div>
   </div>
 </article>
 
@@ -526,11 +555,15 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
   <div class="body">
     <h2>Logistics + close</h2>
     <div class="part">
-      <h3>Semester check-ins <span class="min">4 min</span></h3>
+      <h3>Pond reveal <span class="min">2 min</span></h3>
+      <p>Put Pillar Pond on the big screen and click through the three steps. Everything the room built today, in one place. It's a good look back before people leave, and it shows nothing gets lost when the butcher paper comes down.</p>
+    </div>
+    <div class="part">
+      <h3>Semester check-ins <span class="min">3 min</span></h3>
       <p>A pre-printed poster with 4–5 options, like "Every other Tuesday, 12–12:45, Zoom." Everyone sticks a duck on every option that works. Pick the winner on the spot if it's clear, or follow up by email.</p>
     </div>
     <div class="part">
-      <h3>Communication pathways <span class="min">3 min</span></h3>
+      <h3>Communication pathways <span class="min">2 min</span></h3>
       <p>Show of hands on where people actually want to talk: a Teams channel, an email list, or a Canvas Hub discussion. Then go back to the "Still Wondering" board and give each open item an owner and a follow-up date.</p>
     </div>
     <div class="part">
@@ -580,6 +613,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
       <ul class="checks">
         <li><label><input type="checkbox" id="t1"><span>Flip a Duck pond open full screen on the Viz Lab display, reset and shuffled</span></label></li>
         <li><label><input type="checkbox" id="t2"><span>Backup: Flip a Duck link on a laptop in case the room display acts up</span></label></li>
+        <li><label><input type="checkbox" id="t4"><span>Pillar Pond open on the scribe's laptop, sample cleared with Start fresh, real course titles typed in</span></label></li>
         <li><label><input type="checkbox" id="t3"><span>Canvas logins work in the lab (accounts, Wi-Fi, laptops or lab machines)</span></label></li>
       </ul>
     </div>
@@ -658,7 +692,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
       <div><span class="eyebrow">Day before → day of</span>
         <ul><li>Print everything and prep tables</li><li>Count out each person's ducks and set them at their seat</li><li>Photograph every wall, poster, and tablecloth before it comes down</li><li>Collect exit cards</li></ul></div>
       <div><span class="eyebrow">Within a week</span>
-        <ul><li>Type up the draft pillars and Tight / Loose wall, send for comment</li><li>Send the check-in meeting invite</li><li>Close the loop on "Still Wondering" items</li></ul></div>
+        <ul><li>Check Pillar Pond against the wall photos, Save snapshot, commit it as <code>data.json</code>, and send faculty the link for comment</li><li>Send the check-in meeting invite</li><li>Close the loop on "Still Wondering" items</li></ul></div>
     </div>
   </div>
 
