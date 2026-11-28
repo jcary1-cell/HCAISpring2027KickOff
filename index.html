@@ -6,7 +6,7 @@
 <style>
 /* Layout: a run-of-show. A to-scale 3-hour strip up top, then a two-column sheet:
    mono time stamps on the left, block content on the right. Each block carries
-   its own "dot sticker" color, echoing the spirit-color dots used in the room. */
+   its own color, and every participant has their own rubber-duck sticky-note color. */
 :root {
   --paper: #F5F6F8;
   --sheet: #FFFFFF;
@@ -62,8 +62,6 @@ a { color: inherit; }
 header.top { padding-block: 3.5rem 2.25rem; display: grid; gap: 1.5rem; }
 .title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
 h1 { font-size: clamp(2.3rem, 6vw, 4.1rem); font-weight: 800; letter-spacing: -.025em; max-width: 14ch; }
-h1 .dots { display: inline-flex; gap: .28em; vertical-align: .35em; margin-left: .2em; }
-h1 .dots i { width: .28em; height: .28em; border-radius: 50%; display: block; }
 .meta { display: grid; gap: .35rem; font-size: .95rem; min-width: 0; }
 .meta div { display: flex; gap: .75rem; }
 .meta dt { width: 4.2rem; flex: none; }
@@ -173,6 +171,24 @@ section.prep > h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 800; l
 .questions b { font-family: var(--f-display); font-size: 1.05rem; }
 .questions p { color: var(--muted); font-size: .93rem; }
 
+/* Ducks */
+.duck { display: block; width: 1em; height: .875em; flex: none; }
+h1 .ducks { display: inline-flex; gap: .12em; vertical-align: .2em; margin-left: .25em; font-size: .5em; }
+.roster { margin-top: 1.5rem; display: grid; gap: 1rem; }
+.roster-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: .5rem 1.5rem; }
+.roster-head h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; letter-spacing: -.015em; }
+.roster-head p { color: var(--muted); max-width: 56ch; }
+.flock { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .6rem; }
+.flock li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .85rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: .75rem .9rem; }
+.flock li .duck { font-size: 2.6rem; filter: drop-shadow(0 1px 0 rgba(0,0,0,.08)); }
+.flock b { font-family: var(--f-display); font-size: 1rem; display: block; line-height: 1.2; }
+.flock .role { font-size: .8rem; color: var(--muted); display: block; line-height: 1.3; }
+.flock .col { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); display: block; margin-top: .2rem; }
+.spares { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; font-size: .88rem; color: var(--muted); }
+.spares span { display: inline-flex; align-items: center; gap: .4rem; }
+.spares .duck { font-size: 1.3rem; }
+.duck-chip { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; font-weight: 600; }
+.duck-chip .duck { font-size: 1.05em; }
 /* Printables downloads */
 .dl-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: .4rem; }
 .dl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
@@ -211,12 +227,22 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
 }
 </style>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="duck" viewBox="0 0 66 56">
+    <path d="M50 30 Q58 24 62 9 Q66 28 58 36 Z" fill="currentColor"/>
+    <ellipse cx="38" cy="38" rx="25" ry="17" fill="currentColor"/>
+    <circle cx="25" cy="17" r="14" fill="currentColor"/>
+    <path d="M13 14 Q1 14 1 20 Q4 25 14 23 Z" fill="#F0643A"/>
+    <circle cx="21" cy="13" r="2.4" fill="#1B1B1B"/>
+    <ellipse cx="43" cy="39" rx="11" ry="7" fill="#fff" fill-opacity=".32"/>
+  </symbol>
+</svg>
 <div class="wrap">
 
 <header class="top">
   <span class="eyebrow">Human-Centered AI · Faculty Kick Off · Run of show</span>
   <div class="title-row">
-    <h1>HCAI Faculty Kick Off<span class="dots" aria-hidden="true"><i style="background:var(--dot-1)"></i><i style="background:var(--dot-4)"></i><i style="background:var(--dot-3)"></i></span></h1>
+    <h1>HCAI Faculty Kick Off<span class="ducks"><svg class="duck" style="color:#F7CB2D" aria-hidden="true"><use href="#duck"/></svg><svg class="duck" style="color:#5FC0CC" aria-hidden="true"><use href="#duck"/></svg><svg class="duck" style="color:#EE8FB4" aria-hidden="true"><use href="#duck"/></svg></span></h1>
     <dl class="meta">
       <div><dt class="eyebrow">When</dt><dd>Thursday, January 7, 2027 · <span class="mono">11:30–2:30</span></dd></div>
       <div><dt class="eyebrow">Where</dt><dd>J. Murrey Atkins Library, Visualization Lab</dd></div>
@@ -253,9 +279,18 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     <div class="knot" aria-hidden="true"></div>
     <div>
       <h2>One thread through the whole afternoon</h2>
-      <p>Nothing made today gets thrown away. Each person's Slide 1 spirit color becomes their dot sticker for voting on pillars minutes later. The AI questions from the intros land on the lunch tables. The pillar wall stays up all day, so when CTL opens the blueprints, everyone can see exactly where the shared vision lives in Canvas. By 2:30 the room has built one thing together, and the walls show it.</p>
+      <p>Nothing made today gets thrown away. Everyone has their own rubber-duck color, and their ducks become their votes, their marks on the course map, and their say on meeting times. The AI questions from the intros land on the lunch tables. The pillar wall stays up all day, so when CTL opens the blueprints, everyone can see exactly where the shared vision lives in Canvas. By 2:30 the room has built one thing together, and the walls show it.</p>
     </div>
   </div>
+
+  <section class="roster" id="ducks">
+    <div class="roster-head">
+      <h2>Who gets which duck</h2>
+      <p>Each person gets a stack of duck sticky notes in their own color, waiting at their seat with their name tent. Your duck is your vote all day.</p>
+    </div>
+    <ul class="flock"><li><svg class="duck" style="color:#F7CB2D" role="img" aria-label="Justin’s duck: yellow"><use href="#duck"/></svg><span><b>Justin Cary</b><span class="role">Program Director, HCAI</span><span class="col">Yellow duck</span></span></li><li><svg class="duck" style="color:#5FC0CC" role="img" aria-label="Kiran’s duck: teal"><use href="#duck"/></svg><span><b>Kiran Budhrani</b><span class="role">Director of Teaching & Learning Innovation, CTL</span><span class="col">Teal duck</span></span></li><li><svg class="duck" style="color:#EE8FB4" role="img" aria-label="Hailey’s duck: pink"><use href="#duck"/></svg><span><b>Hailey Stroder</b><span class="role">Instructional Designer & Technologist, CTL</span><span class="col">Pink duck</span></span></li><li><svg class="duck" style="color:#B5D648" role="img" aria-label="Jordan’s duck: lime"><use href="#duck"/></svg><span><b>Jordan Register</b><span class="role">Instructional Designer & Technologist II, CTL</span><span class="col">Lime duck</span></span></li><li><svg class="duck" style="color:#EC4B4B" role="img" aria-label="Yash’s duck: red"><use href="#duck"/></svg><span><b>Yash Tadimalla</b><span class="role">Lecturer, Computer Science</span><span class="col">Red duck</span></span></li><li><svg class="duck" style="color:#6477A8" role="img" aria-label="Aileen’s duck: navy"><use href="#duck"/></svg><span><b>Aileen Benedict</b><span class="role">Teaching Assistant Professor, Computer Science</span><span class="col">Navy duck</span></span></li><li><svg class="duck" style="color:#A87B5E" role="img" aria-label="Jim’s duck: brown"><use href="#duck"/></svg><span><b>Jim Damron</b><span class="role">Lecturer, Applied Physiology, Health & Clinical Science</span><span class="col">Brown duck</span></span></li><li><svg class="duck" style="color:#F4AC36" role="img" aria-label="Daryl’s duck: orange"><use href="#duck"/></svg><span><b>Daryl Lewis</b><span class="role">Academic Advising & Charlotte Engineering Early College</span><span class="col">Orange duck</span></span></li><li><svg class="duck" style="color:#B585C3" role="img" aria-label="Mary’s duck: purple"><use href="#duck"/></svg><span><b>Mary McKenzie</b><span class="role">Senior Lecturer, Sociology</span><span class="col">Purple duck</span></span></li></ul>
+    <p class="spares"><b style="color:var(--ink)">Spares for guests</b><span><svg class="duck" style="color:#7BA8D0" aria-hidden="true"><use href="#duck"/></svg>Sky blue</span><span><svg class="duck" style="color:#6CC07E" aria-hidden="true"><use href="#duck"/></svg>Green</span><span><svg class="duck" style="color:#F6E3B0" aria-hidden="true"><use href="#duck"/></svg>Cream</span></p>
+  </section>
 </header>
 
 <main>
@@ -275,7 +310,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     <div class="part">
       <h3>As people arrive <span class="min">11:20–11:30</span></h3>
       <ul>
-        <li>Name tent at each seat with a stack of index cards and a pen.</li>
+        <li>Name tent at each seat with that person's stack of duck notes, a few index cards, and a pen. Scatter the name tents so people from the same department don't sit together.</li>
         <li>A <b>"Still Wondering"</b> poster on the wall. Questions can go up anytime, all day.</li>
         <li>A <b>"Where are you coming from?"</b> poster by the door. People put a sticker on their home department. It gets people talking before the official start.</li>
       </ul>
@@ -292,7 +327,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
         <li>Run the deck as planned. Slide 1 (animal + spirit color) plays silently, then 30 seconds each on AI background, one big AI question, and interdisciplinary work.</li>
         <li><b>Question Catch:</b> during each person's big AI question, everyone else writes a quick reaction on an index card with the presenter's name on top. "Me too." "I have thoughts on this." A follow-up question.</li>
         <li>Collect the cards by presenter and hand each stack over at the end. Built-in conversation starters for lunch.</li>
-        <li><span class="tag">Facilitator</span> Jot down each person's spirit color. You'll hand out matching dot stickers in about 20 minutes.</li>
+        <li><span class="tag">Facilitator</span> Introduce the ducks right after the intros: "Your duck color is you today. Hang on to your stack."</li>
       </ul>
     </div>
 
@@ -334,8 +369,8 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
       </div></li>
 
       <li><div>
-        <h3>Dot vote <span class="min">5 min</span></h3>
-        <p>Each person gets <b>three dots in their spirit color</b>. Stack them however you like on the clusters that matter most program-wide. Circle the top 4–6. That's the draft.</p>
+        <h3>Duck vote <span class="min">5 min</span></h3>
+        <p>Each person sticks <b>three of their ducks</b> on the clusters that matter most program-wide. Stack them however you like. Circle the top 4–6. That's the draft. Because every color belongs to one person, the photo of this wall shows exactly who backed what.</p>
       </div></li>
 
       <li><div>
@@ -351,7 +386,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
 
       <li><div>
         <h3>Course map <span class="min">5 min</span></h3>
-        <p>A poster with the final pillars across the top and each person's course down the side. Everyone places a spirit-color dot wherever their course hits a pillar. You'll see the program's strengths and gaps in five minutes. <b>Leave every wall up.</b> Lunch and the Canvas hour both build on it.</p>
+        <p>A poster with the final pillars across the top and each person's course down the side. Everyone sticks one of their ducks wherever their course hits a pillar. You'll see the program's strengths and gaps in five minutes. <b>Leave every wall up.</b> Lunch and the Canvas hour both build on it.</p>
       </div></li>
     </ol>
   </div>
@@ -482,7 +517,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     <h2>Logistics + close</h2>
     <div class="part">
       <h3>Semester check-ins <span class="min">4 min</span></h3>
-      <p>A pre-printed poster with 4–5 options, like "Every other Tuesday, 12–12:45, Zoom." Everyone dots what works. Pick the winner on the spot if it's clear, or follow up by email.</p>
+      <p>A pre-printed poster with 4–5 options, like "Every other Tuesday, 12–12:45, Zoom." Everyone sticks a duck on every option that works. Pick the winner on the spot if it's clear, or follow up by email.</p>
     </div>
     <div class="part">
       <h3>Communication pathways <span class="min">3 min</span></h3>
@@ -507,7 +542,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
         <li><label><input type="checkbox" id="s2"><span>Index cards, 2–3 packs</span></label></li>
         <li><label><input type="checkbox" id="s3"><span>Sticky notes, ~10 per person, a couple of colors</span></label></li>
         <li><label><input type="checkbox" id="s4"><span>Large sticky notes or cardstock for pillar names</span></label></li>
-        <li><label><input type="checkbox" id="s5"><span>Dot stickers in many colors, ~10 per person</span></label></li>
+        <li><label><input type="checkbox" id="s5"><span>Duck sticky notes, about 12 per person in their color (see the duck list up top)</span></label></li>
         <li><label><input type="checkbox" id="s6"><span>Butcher paper roll for tables and walls</span></label></li>
         <li><label><input type="checkbox" id="s7"><span>Sharpies and chunky poster markers</span></label></li>
         <li><label><input type="checkbox" id="s8"><span>Painter's tape and pens</span></label></li>
@@ -516,6 +551,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     <div class="card">
       <h3>Print ahead</h3>
       <ul class="checks">
+        <li><label><input type="checkbox" id="p0"><span>"Find your duck" poster</span></label></li>
         <li><label><input type="checkbox" id="p1"><span>"Where are you coming from?" poster</span></label></li>
         <li><label><input type="checkbox" id="p2"><span>Scavenger hunt half-sheets (with CTL)</span></label></li>
         <li><label><input type="checkbox" id="p3"><span>"Still Wondering" poster</span></label></li>
@@ -552,6 +588,11 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
       <span><b>Still Wondering poster</b><br><span class="d">Parking lot for questions. Up on the wall from 11:20.</span></span>
       <span class="dl-go"><span>11×17</span><span>PDF ↓</span></span>
     </a></li>
+    <li><a class="dl" href="printables/11-duck-roster-poster.pdf" download style="--c:var(--dot-1)">
+      <span class="dl-top"><span class="eyebrow">Arrival</span><i aria-hidden="true"></i></span>
+      <span><b>Find your duck</b><br><span class="d">Who gets which duck color. Hang it by the door.</span></span>
+      <span class="dl-go"><span>11×17</span><span>PDF ↓</span></span>
+    </a></li>
     <li><a class="dl" href="printables/02-where-are-you-coming-from-poster.pdf" download style="--c:var(--dot-1)">
       <span class="dl-top"><span class="eyebrow">Arrival</span><i aria-hidden="true"></i></span>
       <span><b>Where are you coming from?</b><br><span class="d">Arrival poster. People sticker their home department.</span></span>
@@ -569,7 +610,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     </a></li>
     <li><a class="dl" href="printables/05-course-map-poster.pdf" download style="--c:var(--dot-4)">
       <span class="dl-top"><span class="eyebrow">Shared vision</span><i aria-hidden="true"></i></span>
-      <span><b>Course map poster</b><br><span class="d">Faculty down the side, pillars across the top, dots in between.</span></span>
+      <span><b>Course map poster</b><br><span class="d">Faculty down the side, pillars across the top, ducks in between.</span></span>
       <span class="dl-go"><span>17×11</span><span>PDF ↓</span></span>
     </a></li>
     <li><a class="dl" href="printables/06-conversation-menu.pdf" download style="--c:var(--dot-3)">
@@ -584,7 +625,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     </a></li>
     <li><a class="dl" href="printables/08-meeting-times-poster.pdf" download style="--c:var(--dot-5)">
       <span class="dl-top"><span class="eyebrow">Wrap-up</span><i aria-hidden="true"></i></span>
-      <span><b>Meeting times poster</b><br><span class="d">Write in a few options and let people dot what works.</span></span>
+      <span><b>Meeting times poster</b><br><span class="d">Write in a few options and let people duck what works.</span></span>
       <span class="dl-go"><span>11×17</span><span>PDF ↓</span></span>
     </a></li>
     <li><a class="dl" href="printables/09-name-tents.pdf" download style="--c:var(--dot-1)">
@@ -605,7 +646,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
       <div><span class="eyebrow">Two weeks before</span>
         <ul><li>Send the slide template and deadline</li><li>Confirm CTL's hour plan</li><li>Place the Chartwells order and check dietary needs</li><li>Confirm you can tape to Viz Lab walls and move tables</li></ul></div>
       <div><span class="eyebrow">Day before → day of</span>
-        <ul><li>Print everything and prep tables</li><li>Sort dot sheets by color</li><li>Photograph every wall, poster, and tablecloth before it comes down</li><li>Collect exit cards</li></ul></div>
+        <ul><li>Print everything and prep tables</li><li>Count out each person's ducks and set them at their seat</li><li>Photograph every wall, poster, and tablecloth before it comes down</li><li>Collect exit cards</li></ul></div>
       <div><span class="eyebrow">Within a week</span>
         <ul><li>Type up the draft pillars and Tight / Loose wall, send for comment</li><li>Send the check-in meeting invite</li><li>Close the loop on "Still Wondering" items</li></ul></div>
     </div>

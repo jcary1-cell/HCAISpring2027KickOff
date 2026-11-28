@@ -12,17 +12,20 @@ OUT = HERE.parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # ---------- content ----------
+# (name, role, duck color name, duck hex)
 PEOPLE = [
-    ("Justin Cary", "Program Director, HCAI"),
-    ("Kiran Budhrani", "Director of Teaching & Learning Innovation, CTL"),
-    ("Hailey Stroder", "Instructional Designer & Technologist, CTL"),
-    ("Jordan Register", "Instructional Designer & Technologist II, CTL"),
-    ("Yash Tadimalla", "Lecturer, Computer Science"),
-    ("Aileen Benedict", "Teaching Assistant Professor, Computer Science"),
-    ("Jim Damron", "Lecturer, Applied Physiology, Health & Clinical Science"),
-    ("Daryl Lewis", "Academic Advising & Charlotte Engineering Early College, University College"),
-    ("Mary McKenzie", "Senior Lecturer, Sociology"),
+    ("Justin Cary", "Program Director, HCAI", "Yellow", "#F7CB2D"),
+    ("Kiran Budhrani", "Director of Teaching & Learning Innovation, CTL", "Teal", "#5FC0CC"),
+    ("Hailey Stroder", "Instructional Designer & Technologist, CTL", "Pink", "#EE8FB4"),
+    ("Jordan Register", "Instructional Designer & Technologist II, CTL", "Lime", "#B5D648"),
+    ("Yash Tadimalla", "Lecturer, Computer Science", "Red", "#EC4B4B"),
+    ("Aileen Benedict", "Teaching Assistant Professor, Computer Science", "Navy", "#6477A8"),
+    ("Jim Damron", "Lecturer, Applied Physiology, Health & Clinical Science", "Brown", "#A87B5E"),
+    ("Daryl Lewis", "Academic Advising & Charlotte Engineering Early College, University College", "Orange", "#F4AC36"),
+    ("Mary McKenzie", "Senior Lecturer, Sociology", "Purple", "#B585C3"),
 ]
+SPARE_DUCKS = [("Sky blue", "#7BA8D0"), ("Green", "#6CC07E"), ("Cream", "#F6E3B0")]
+DUCK_OF = {n: c for n, _, _, c in PEOPLE}
 TEACHING = ["Yash Tadimalla", "Aileen Benedict", "Jim Damron", "Daryl Lewis", "Mary McKenzie"]
 HOMES = [
     "Computer Science",
@@ -76,10 +79,24 @@ p{margin:0}
 .sheet{position:relative;overflow:hidden;break-after:page;display:flex;flex-direction:column}
 .sheet:last-child{break-after:auto}
 .eyebrow{font-family:var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.dots{display:inline-flex;gap:.35em}.dots i{display:block;width:.8em;height:.8em;border-radius:50%}
+.dots{display:inline-flex;gap:.18em;align-items:flex-end}
 .foot{display:flex;justify-content:space-between;align-items:center;font-family:var(--fm);color:var(--muted);letter-spacing:.06em}
 """
-DOTS = '<span class="dots"><i style="background:var(--d1)"></i><i style="background:var(--d4)"></i><i style="background:var(--d3)"></i><i style="background:var(--d2)"></i><i style="background:var(--d5)"></i></span>'
+def duck(color, size="1em", outline=False):
+    """A rubber duck facing left, matching the sticky notes."""
+    if outline:
+        body = 'fill="none" stroke="#9AA3B4" stroke-width="1.6" stroke-dasharray="3 2.5"'
+        return (f'<svg style="width:{size};height:calc({size}*.875);flex:none" viewBox="-1 -1 66 58">'
+                f'<path {body} d="M14 12 Q14 3 25 3 Q38 3 38 15 Q38 20 35 23 L50 23 Q57 20 63 12 L63 34 Q63 55 38 55 Q13 55 13 38 Q13 30 18 27 Q12 24 12 22 Q3 24 1 20 Q1 14 14 14 Z"/></svg>')
+    return (f'<svg style="width:{size};height:calc({size}*.875);flex:none;color:{color}" viewBox="0 0 66 56">'
+            '<path d="M50 30 Q58 24 62 9 Q66 28 58 36 Z" fill="currentColor"/>'
+            '<ellipse cx="38" cy="38" rx="25" ry="17" fill="currentColor"/>'
+            '<circle cx="25" cy="17" r="14" fill="currentColor"/>'
+            '<path d="M13 14 Q1 14 1 20 Q4 25 14 23 Z" fill="#F0643A"/>'
+            '<circle cx="21" cy="13" r="2.4" fill="#1B1B1B"/>'
+            '<ellipse cx="43" cy="39" rx="11" ry="7" fill="#fff" fill-opacity=".32"/></svg>')
+
+DOTS = '<span class="dots">' + "".join(duck(c) for *_, c in PEOPLE) + '</span>'
 FOOT_TXT = "HCAI Faculty Kick Off · January 7, 2027"
 e = html.escape
 
@@ -176,29 +193,30 @@ h1{font-size:76pt;font-weight:800;letter-spacing:-.03em;line-height:.98;max-widt
 """, tl_pages)
 
 # 5. Course map (tabloid landscape)
-rows = "".join(f'<tr><th><b>{e(n)}</b><span class="line"></span></th>' + "<td></td>" * 6 + "</tr>" for n in TEACHING)
+rows = "".join(f'<tr><th><div class="who">{duck(DUCK_OF[n], ".42in")}<b>{e(n)}</b></div><span class="line"></span></th>' + "<td></td>" * 6 + "</tr>" for n in TEACHING)
 rows += "".join('<tr><th><span class="line"></span><span class="line"></span></th>' + "<td></td>" * 6 + "</tr>" for _ in range(2))
 heads = "".join(f'<th class="ph"><span>Pillar {i}</span><span class="line"></span></th>' for i in range(1, 7))
 docs["05-course-map-poster"] = page("Course Map", "17in 11in", """
 .sheet{width:17in;height:11in;padding:.6in .7in}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:.5in}
 h1{font-size:60pt;font-weight:800;letter-spacing:-.03em}
-.sub{font-size:16pt;color:var(--muted);max-width:5.2in;text-align:right}
-table{flex:1;width:100%;border-collapse:separate;border-spacing:0;margin:.4in 0 .3in;table-layout:fixed}
+.sub{font-size:15pt;color:var(--muted);max-width:6.2in;text-align:right}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:.3in 0 auto;table-layout:fixed}
 th,td{border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
 tr>*:last-child{border-right:0}
 thead th{border-bottom:4px solid var(--ink)}
 tbody tr:last-child>*{border-bottom:0}
 th.corner{width:3.4in;text-align:left;vertical-align:bottom;padding:.12in;font-family:var(--fm);font-size:10pt;color:var(--muted);letter-spacing:.1em;font-weight:400}
-th.ph{padding:.12in .15in;text-align:left;vertical-align:bottom;height:1.2in;background:color-mix(in srgb,var(--d4) 9%,#fff)}
+th.ph{padding:.12in .15in;text-align:left;vertical-align:bottom;height:.95in;background:color-mix(in srgb,var(--d4) 9%,#fff)}
 th.ph span:first-child{font-family:var(--fm);font-size:10pt;color:var(--d4);letter-spacing:.08em;text-transform:uppercase;display:block}
-tbody th{text-align:left;padding:.12in;font-weight:400;vertical-align:middle}
+tbody th{text-align:left;padding:.08in .12in;font-weight:400;vertical-align:middle}
 tbody th b{font-family:var(--fd);font-size:17pt;display:block}
-.line{display:block;border-bottom:1.5px solid var(--line);height:.34in}
+.who{display:flex;align-items:center;gap:.14in}
+.line{display:block;border-bottom:1.5px solid var(--line);height:.26in}
 th.ph .line{border-color:var(--d4)}
 """, f"""<section class="sheet">
 <div class="top"><div><span class="eyebrow" style="font-size:11pt">Shared vision · course map</span><h1>Where does your course meet each pillar?</h1></div>
-<p class="sub">Write your course on your row. Put a spirit-color dot in every box where your course hits that pillar.</p></div>
+<p class="sub">Write your course on your row. Stick one of your ducks in every box where your course hits that pillar.</p></div>
 <table><thead><tr><th class="corner">FACULTY + COURSE</th>{heads}</tr></thead><tbody>{rows}</tbody></table>
 {foot("10pt")}
 </section>""")
@@ -269,19 +287,21 @@ h1{font-size:96pt;font-weight:800;letter-spacing:-.03em;line-height:.92;margin-t
 """, f"""<section class="sheet">
 <span class="eyebrow" style="font-size:12pt">Wrap-up · semester check-ins</span>
 <h1>When should we check in?</h1>
-<p class="sub">Dot every option that works for you. Most dots wins.</p>
-<div class="tbl"><div class="hrow"><span>DAY</span><span>TIME</span><span>HOW OFTEN</span><span>WHERE</span><span>DOTS</span></div>{mrows}</div>
+<p class="sub">Stick a duck on every option that works for you. Most ducks wins.</p>
+<div class="tbl"><div class="hrow"><span>DAY</span><span>TIME</span><span>HOW OFTEN</span><span>WHERE</span><span>DUCKS</span></div>{mrows}</div>
 {foot("11pt")}
 </section>""")
 
 # 9. Name tents (letter landscape, fold in half)
-def tent_face(name, role):
+def tent_face(name, role, cname, color):
     nm = f"<h1>{e(name)}</h1>" if name else '<span class="blank"></span>'
     rl = f"<p>{e(role)}</p>" if role else '<span class="blank sm"></span>'
-    return f'<div class="face"><div class="txt">{nm}{rl}</div><div class="ring"><span>spirit<br>color</span></div></div>'
+    d = duck(color, "1.9in") if color else duck("", "1.9in", outline=True)
+    cap = f"{e(cname)} duck" if cname else "Your duck: ________"
+    return f'<div class="face"><div class="txt">{nm}{rl}</div><div class="mark">{d}<span>{cap}</span></div></div>'
 tents = "".join(
-    f'<section class="sheet"><div class="flip">{tent_face(n, r)}</div><div class="fold"><span>FOLD</span></div>{tent_face(n, r)}</section>'
-    for n, r in PEOPLE + [("", ""), ("", "")])
+    f'<section class="sheet"><div class="flip">{tent_face(*p)}</div><div class="fold"><span>FOLD</span></div>{tent_face(*p)}</section>'
+    for p in PEOPLE + [("", "", "", ""), ("", "", "", "")])
 docs["09-name-tents"] = page("Name Tents", "11in 8.5in", """
 .sheet{width:11in;height:8.5in;padding:0}
 .flip{transform:rotate(180deg);height:4.25in}
@@ -291,8 +311,8 @@ docs["09-name-tents"] = page("Name Tents", "11in 8.5in", """
 .face p{font-size:15pt;color:var(--muted);max-width:6.4in;line-height:1.3}
 .blank{display:block;border-bottom:2px solid var(--line);height:.9in;width:6.5in}
 .blank.sm{height:.4in;width:5in}
-.ring{flex:none;width:1.25in;height:1.25in;border-radius:50%;border:2.5px dashed var(--muted);display:grid;place-items:center;text-align:center}
-.ring span{font-family:var(--fm);font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.mark{flex:none;display:grid;justify-items:center;gap:.1in}
+.mark span{font-family:var(--fm);font-size:9pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .fold{height:0;border-top:1px dashed var(--line);position:relative}
 .fold span{position:absolute;right:.3in;top:-.07in;background:#fff;padding:0 .08in;font-family:var(--fm);font-size:7pt;color:var(--muted);letter-spacing:.15em}
 """, tents)
@@ -311,6 +331,33 @@ docs["10-exit-cards"] = page("Exit Cards", "8.5in 11in", """
 .q{font-family:var(--fd);font-weight:700;font-size:15pt;line-height:1.15;margin-top:.12in}
 .ln{display:block;border-bottom:1.5px solid var(--line);height:.38in}
 """, f'<section class="sheet">{card*4}</section>')
+
+# 11. Duck roster poster (tabloid portrait)
+flock = "".join(
+    f'<div class="p">{duck(c, "1.35in")}<div><b>{e(n)}</b><span class="r">{e(r)}</span><span class="c">{e(cn)} duck</span></div></div>'
+    for n, r, cn, c in PEOPLE)
+spare = "".join(f'<span>{duck(c, ".45in")}{e(cn)}</span>' for cn, c in SPARE_DUCKS)
+docs["11-duck-roster-poster"] = page("Duck Roster", "11in 17in", """
+.sheet{width:11in;height:17in;padding:.7in}
+h1{font-size:104pt;font-weight:800;letter-spacing:-.035em;line-height:.9;margin-top:.25in}
+.sub{font-size:19pt;color:var(--muted);margin-top:.22in;max-width:8.6in;line-height:1.35}
+.flock{flex:1;display:grid;grid-template-columns:1fr;align-content:space-evenly;margin:.3in 0 .2in}
+.p{display:flex;align-items:center;gap:.4in;padding:.08in 0;border-bottom:1.5px solid var(--soft)}
+.p:last-child{border-bottom:0}
+.p b{font-family:var(--fd);font-size:30pt;font-weight:700;display:block;line-height:1.05}
+.p .r{font-size:12.5pt;color:var(--muted);display:block;margin-top:.04in}
+.p .c{font-family:var(--fm);font-size:10pt;letter-spacing:.12em;text-transform:uppercase;display:block;margin-top:.05in}
+.spares{display:flex;align-items:center;gap:.35in;font-size:14pt;color:var(--muted);margin-bottom:.3in;border-top:3px solid var(--ink);padding-top:.2in}
+.spares b{font-family:var(--fd);color:var(--ink)}
+.spares span{display:inline-flex;align-items:center;gap:.12in}
+""", f"""<section class="sheet">
+<span class="eyebrow" style="font-size:12pt">Your color all day</span>
+<h1>Find your duck</h1>
+<p class="sub">Your ducks are waiting at your seat. Use them to vote on pillars, mark the course map, and pick meeting times.</p>
+<div class="flock">{flock}</div>
+<div class="spares"><b>Spares for guests</b>{spare}</div>
+{foot("11pt")}
+</section>""")
 
 # ---------- build ----------
 pdfs = []
