@@ -178,6 +178,9 @@ h1 .ducks { display: inline-flex; gap: .12em; vertical-align: .2em; margin-left:
 .roster-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: .5rem 1.5rem; }
 .roster-head h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; letter-spacing: -.015em; }
 .roster-head p { color: var(--muted); max-width: 56ch; }
+.flip-steps { margin: 0; padding-left: 1.3rem; display: grid; gap: .25rem; }
+.flip-steps li::marker { font-family: var(--f-mono); color: var(--c); font-weight: 600; }
+.flavor { display: inline-block; font-family: var(--f-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; padding: .1rem .45rem; border-radius: 99px; border: 1px solid var(--line); white-space: nowrap; }
 .flock { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .6rem; }
 .flock li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .85rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: .75rem .9rem; }
 .flock li .duck { font-size: 2.6rem; filter: drop-shadow(0 1px 0 rgba(0,0,0,.08)); }
@@ -279,7 +282,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     <div class="knot" aria-hidden="true"></div>
     <div>
       <h2>One thread through the whole afternoon</h2>
-      <p>Nothing made today gets thrown away. Everyone has their own rubber-duck color, and their ducks become their votes, their marks on the course map, and their say on meeting times. The AI questions from the intros land on the lunch tables. The pillar wall stays up all day, so when CTL opens the blueprints, everyone can see exactly where the shared vision lives in Canvas. By 2:30 the room has built one thing together, and the walls show it.</p>
+      <p>Nothing made today gets thrown away. Everyone has their own rubber-duck color, and their ducks become their votes, their marks on the course map, and their say on meeting times. The reactions from the Duck Flip intros land on the lunch tables. The pillar wall stays up all day, so when CTL opens the blueprints, everyone can see exactly where the shared vision lives in Canvas. By 2:30 the room has built one thing together, and the walls show it.</p>
     </div>
   </div>
 
@@ -305,7 +308,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
   </div>
   <div class="body">
     <h2>Welcome + introductions</h2>
-    <p class="sub">Your four-slide intros, plus one small paper twist so everyone leaves with notes from colleagues.</p>
+    <p class="sub">A quick welcome, then everyone flips a duck. Fifteen minutes, no slides to prep, and everyone leaves with notes from colleagues.</p>
 
     <div class="part">
       <h3>As people arrive <span class="min">11:20–11:30</span></h3>
@@ -322,16 +325,23 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     </div>
 
     <div class="part">
-      <h3>Slide intros + Question Catch <span class="min">15 min</span></h3>
+      <h3>Flip a Duck <span class="min">15 min</span></h3>
+      <p>The <a href="https://jcary1-cell.github.io/HCAIKickOffDuckFlip/" target="_blank" rel="noopener">Flip a Duck pond</a> runs full screen on the big display: 18 ducks floating, each hiding a prompt. One at a time, each person:</p>
+      <ol class="flip-steps">
+        <li><b>Says their name</b></li>
+        <li><b>Says what they're teaching in HCAI</b></li>
+        <li><b>Shares something we wouldn't guess about them</b></li>
+        <li><b>Flips a duck and says what they think</b></li>
+      </ol>
       <ul>
-        <li>Run the deck as planned. Slide 1 (animal + spirit color) plays silently, then 30 seconds each on AI background, one big AI question, and interdisciplinary work.</li>
-        <li><b>Question Catch:</b> during each person's big AI question, everyone else writes a quick reaction on an index card with the presenter's name on top. "Me too." "I have thoughts on this." A follow-up question.</li>
-        <li>Collect the cards by presenter and hand each stack over at the end. Built-in conversation starters for lunch.</li>
-        <li><span class="tag">Facilitator</span> Introduce the ducks right after the intros: "Your duck color is you today. Hang on to your stack."</li>
+        <li><b>Pick a duck in your own color.</b> Every assigned color is floating in the pond, so this is how people meet their duck for the day. Then say: "Your duck color is you today. Hang on to your stack."</li>
+        <li>The prompts come in four flavors: <span class="flavor">Inside HCAI</span> <span class="flavor">Core Tenet</span> <span class="flavor">Big Question</span> <span class="flavor">Wild Card</span>. Some tie straight to the program's learning outcomes, which is a nice warm-up for the pillars work right after.</li>
+        <li>Nine people flip nine ducks, and nine stay floating. That's about 90 seconds each. <span class="tag">Facilitator</span> Justin goes first to set the pace and tone.</li>
+        <li><b>Question Catch:</b> while each person answers their duck, everyone else jots a quick reaction on an index card with the speaker's name on top. "Me too." "Tell me more." A follow-up question. Hand each person their stack at the end. Built-in conversation starters for lunch.</li>
       </ul>
     </div>
 
-    <div class="callout"><span class="mono">⏱</span><p><b>Keep it moving.</b> Put a countdown timer on the big screen and let the 30-second limit be part of the fun. A light round of applause between people keeps the energy up and the transitions quick.</p></div>
+    <div class="callout"><span class="mono">⏱</span><p><b>Keep it moving.</b> Answers are short and gut-level. A round of applause after each flip and "Back to the pond" keep transitions quick. Hit <b>Reset &amp; shuffle</b> before people arrive so the board starts fresh.</p></div>
   </div>
 </article>
 
@@ -410,7 +420,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
         <li><b>Food table off to the side</b> so the seating tables stay clear for paper and markers. Cookies and coffee can sit at the far end, which gives people a reason to get up again later.</li>
         <li><b>Butcher paper over the tables</b> with markers. People doodle and jot as they talk. Photograph it afterward. It's often the most honest record of what people care about.</li>
         <li><b>A conversation menu</b> at each table, laid out like a restaurant menu.</li>
-        <li>A few of the <b>big AI questions from the intros</b>, written on cards and dropped on each table.</li>
+        <li>A few of the <b>best duck prompts from the intros</b>, written on cards and dropped on each table.</li>
       </ul>
     </div>
 
@@ -568,8 +578,8 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     <div class="card">
       <h3>Tech</h3>
       <ul class="checks">
-        <li><label><input type="checkbox" id="t1"><span>Intro deck compiled and tested on the Viz Lab screens</span></label></li>
-        <li><label><input type="checkbox" id="t2"><span>Visible countdown timer for intros</span></label></li>
+        <li><label><input type="checkbox" id="t1"><span>Flip a Duck pond open full screen on the Viz Lab display, reset and shuffled</span></label></li>
+        <li><label><input type="checkbox" id="t2"><span>Backup: Flip a Duck link on a laptop in case the room display acts up</span></label></li>
         <li><label><input type="checkbox" id="t3"><span>Canvas logins work in the lab (accounts, Wi-Fi, laptops or lab machines)</span></label></li>
       </ul>
     </div>
@@ -644,7 +654,7 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
     <h3>Timeline</h3>
     <div class="cols">
       <div><span class="eyebrow">Two weeks before</span>
-        <ul><li>Send the slide template and deadline</li><li>Confirm CTL's hour plan</li><li>Place the Chartwells order and check dietary needs</li><li>Confirm you can tape to Viz Lab walls and move tables</li></ul></div>
+        <ul><li>Send faculty the four intro steps so they can think about their "something we wouldn't guess"</li><li>Confirm CTL's hour plan</li><li>Place the Chartwells order and check dietary needs</li><li>Confirm you can tape to Viz Lab walls and move tables</li></ul></div>
       <div><span class="eyebrow">Day before → day of</span>
         <ul><li>Print everything and prep tables</li><li>Count out each person's ducks and set them at their seat</li><li>Photograph every wall, poster, and tablecloth before it comes down</li><li>Collect exit cards</li></ul></div>
       <div><span class="eyebrow">Within a week</span>
@@ -655,7 +665,6 @@ footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--lin
   <h2 style="margin-top:1rem">Still to decide</h2>
   <ol class="questions" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))">
     <li><b>Are there draft pillars already?</b><p>If the program has outcomes or values written down, start with those on the wall and let faculty react, add, and remix. Saves time and connects to work already done.</p></li>
-    <li><b>Who presents in the intros?</b><p>All nine people listed, or teaching faculty only?</p></li>
     <li><b>Laptops for the Canvas hour?</b><p>Will faculty bring their own, or does the Viz Lab provide machines?</p></li>
   </ol>
 </section>
