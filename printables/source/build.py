@@ -45,7 +45,7 @@ MENU = {
         "What do your students already know about AI that you don't?",
         "Where have you seen AI go wrong in your field? What would a human-centered fix have looked like?",
         "One thing you'd never let AI do in your classroom, and one thing you'd love it to do?",
-        "Which pillar from this morning are you most excited to teach? Which one makes you a little nervous?",
+        "Which part of this morning's sentence are you most excited to teach toward? Which one makes you a little nervous?",
         "What does “human-centered” mean to you, in one sentence?",
     ]),
     "Dessert": ("Looking ahead", [
@@ -54,7 +54,7 @@ MENU = {
     ]),
 }
 HUNT = [
-    "One place a pillar from this morning already shows up",
+    "One place an idea from this morning's sentence already shows up",
     "One locked item and one item you can edit",
     "The HCAI AI-use / syllabus statement",
     "Where to request a change to the blueprint",
@@ -150,11 +150,11 @@ background:color-mix(in srgb,var(--c) 6%,#fff)}
 {foot("11pt")}
 </section>""")
 
-# 3. Pillars brainstorm prompt (tabloid portrait)
-docs["03-pillars-brainstorm-prompt-poster"] = page("Pillars Prompt", "11in 17in", """
+# 3. Brainstorm prompt (tabloid portrait)
+docs["03-pillars-brainstorm-prompt-poster"] = page("Brainstorm Prompt", "11in 17in", """
 .sheet{width:11in;height:17in;padding:.7in;background:#fff}
 .note{flex:1;margin:.5in .2in .5in;background:var(--note);color:var(--note-ink);padding:.8in .75in;transform:rotate(-1.2deg);
-box-shadow:0 .08in .25in rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:center;gap:.4in}
+box-shadow:.07in .1in 0 rgba(0,0,0,.09);display:flex;flex-direction:column;justify-content:center;gap:.4in}
 .note p{font-family:var(--fd);font-weight:700;font-size:58pt;line-height:1.08;letter-spacing:-.015em}
 .note p em{font-style:normal;display:block;padding-left:.6in;color:#6b5a12}
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:.25in;margin-bottom:.35in}
@@ -162,64 +162,33 @@ box-shadow:0 .08in .25in rgba(0,0,0,.18);display:flex;flex-direction:column;just
 .rules b{font-family:var(--fd);font-size:30pt;display:block}
 .rules span{font-size:14pt;color:var(--muted)}
 """, f"""<section class="sheet">
-<span class="eyebrow" style="font-size:12pt">Shared vision · silent brainstorm</span>
+<span class="eyebrow" style="font-size:12pt">Shared vision · write quietly</span>
 <div class="note"><p>By the time a student finishes the HCAI program, they should be able to…<em>care about…</em><em>have experienced…</em></p></div>
-<div class="rules"><div><b>1 idea</b><span>per sticky note</span></div><div><b>5–7</b><span>notes each</span></div><div><b>8 min</b><span>no talking yet</span></div></div>
+<div class="rules"><div><b>1 idea</b><span>per duck sticky note</span></div><div><b>2–3</b><span>for each part</span></div><div><b>8 min</b><span>no talking yet</span></div></div>
 {foot("11pt")}
 </section>""")
 
-# 4. Tight / Loose headers (3 x letter landscape)
-TL = [
-    ("Tight", "Every HCAI course does this", "d4", 0.0),
-    ("In between", "Every course touches this, its own way", "d4", 0.5),
-    ("Loose", "Your course, your call", "d4", 1.0),
+# 4. Sentence wall headers (3 x letter landscape), in the same pond colors as Pillar Pond
+PARTS = [
+    ("1 of 3", "be able to…", "Skills. What can they do?", "#2F8A92"),
+    ("2 of 3", "care about…", "Values. What sticks with them?", "#E0577A"),
+    ("3 of 3", "have experienced…", "Moments. What did they live through?", "#D99A12"),
 ]
-tl_pages = ""
-for label, head, c, pos in TL:
-    tl_pages += f"""<section class="sheet" style="--fill:{[.9,.45,.08][int(pos*2)]}">
-<div class="row"><span class="eyebrow" style="font-size:13pt">{e(label)}</span>
-<div class="spec"><span>TIGHT</span><div class="bar"><i style="left:{pos*100}%"></i></div><span>LOOSE</span></div></div>
-<h1>{e(head)}</h1>
+sw_pages = ""
+for n, head, hint, c in PARTS:
+    sw_pages += f"""<section class="sheet" style="--pc:{c}">
+<div class="row"><span class="eyebrow" style="font-size:13pt">Part {n} · stick your ducks below</span><span class="flock">{duck(c, ".55in")}{duck(c, ".7in")}{duck(c, ".55in")}</span></div>
+<div><p class="stem">By the time a student finishes the HCAI program, they should…</p><h1>{e(head)}</h1><p class="hint">{e(hint)}</p></div>
 {foot("10pt")}
 </section>"""
-docs["04-tight-loose-wall-headers"] = page("Tight Loose Headers", "11in 8.5in", """
-.sheet{width:11in;height:8.5in;padding:.6in .7in;justify-content:space-between;
-background:color-mix(in srgb,var(--d4) calc(var(--fill)*22%),#fff)}
+docs["04-sentence-wall-headers"] = page("Sentence Wall Headers", "11in 8.5in", """
+.sheet{width:11in;height:8.5in;padding:.6in .7in;justify-content:space-between;background:color-mix(in srgb,var(--pc) 10%,#fff);border-top:.28in solid var(--pc)}
 .row{display:flex;justify-content:space-between;align-items:center}
-h1{font-size:76pt;font-weight:800;letter-spacing:-.03em;line-height:.98;max-width:9.4in}
-.spec{display:flex;align-items:center;gap:.15in;font-family:var(--fm);font-size:10pt;color:var(--muted);letter-spacing:.1em}
-.bar{position:relative;margin:0 .2in;width:2.6in;height:.08in;border-radius:1in;background:linear-gradient(90deg,var(--d4),#d9dee6)}
-.bar i{position:absolute;top:50%;width:.32in;height:.32in;border-radius:50%;background:var(--ink);border:.05in solid #fff;transform:translate(-50%,-50%)}
-""", tl_pages)
-
-# 5. Course map (tabloid landscape)
-rows = "".join(f'<tr><th><div class="who">{duck(DUCK_OF[n], ".42in")}<b>{e(n)}</b></div><span class="line"></span></th>' + "<td></td>" * 6 + "</tr>" for n in TEACHING)
-rows += "".join('<tr><th><span class="line"></span><span class="line"></span></th>' + "<td></td>" * 6 + "</tr>" for _ in range(2))
-heads = "".join(f'<th class="ph"><span>Pillar {i}</span><span class="line"></span></th>' for i in range(1, 7))
-docs["05-course-map-poster"] = page("Course Map", "17in 11in", """
-.sheet{width:17in;height:11in;padding:.6in .7in}
-.top{display:flex;justify-content:space-between;align-items:flex-end;gap:.5in}
-h1{font-size:60pt;font-weight:800;letter-spacing:-.03em}
-.sub{font-size:15pt;color:var(--muted);max-width:6.2in;text-align:right}
-table{width:100%;border-collapse:separate;border-spacing:0;margin:.3in 0 auto;table-layout:fixed}
-th,td{border-right:2px solid var(--line);border-bottom:2px solid var(--line)}
-tr>*:last-child{border-right:0}
-thead th{border-bottom:4px solid var(--ink)}
-tbody tr:last-child>*{border-bottom:0}
-th.corner{width:3.4in;text-align:left;vertical-align:bottom;padding:.12in;font-family:var(--fm);font-size:10pt;color:var(--muted);letter-spacing:.1em;font-weight:400}
-th.ph{padding:.12in .15in;text-align:left;vertical-align:bottom;height:.95in;background:color-mix(in srgb,var(--d4) 9%,#fff)}
-th.ph span:first-child{font-family:var(--fm);font-size:10pt;color:var(--d4);letter-spacing:.08em;text-transform:uppercase;display:block}
-tbody th{text-align:left;padding:.08in .12in;font-weight:400;vertical-align:middle}
-tbody th b{font-family:var(--fd);font-size:17pt;display:block}
-.who{display:flex;align-items:center;gap:.14in}
-.line{display:block;border-bottom:1.5px solid var(--line);height:.26in}
-th.ph .line{border-color:var(--d4)}
-""", f"""<section class="sheet">
-<div class="top"><div><span class="eyebrow" style="font-size:11pt">Shared vision · course map</span><h1>Where does your course meet each pillar?</h1></div>
-<p class="sub">Write your course on your row. Stick one of your ducks in every box where your course hits that pillar.</p></div>
-<table><thead><tr><th class="corner">FACULTY + COURSE</th>{heads}</tr></thead><tbody>{rows}</tbody></table>
-{foot("10pt")}
-</section>""")
+.flock{display:flex;align-items:flex-end;gap:.05in}
+.stem{font-family:var(--fd);font-weight:700;font-size:20pt;color:var(--muted);margin-bottom:.1in}
+h1{font-size:104pt;font-weight:800;letter-spacing:-.04em;line-height:.95;color:var(--pc)}
+.hint{font-size:22pt;margin-top:.18in}
+""", sw_pages)
 
 # 6. Conversation menu (letter portrait)
 courses = ""
@@ -353,7 +322,7 @@ h1{font-size:104pt;font-weight:800;letter-spacing:-.035em;line-height:.9;margin-
 """, f"""<section class="sheet">
 <span class="eyebrow" style="font-size:12pt">Your color all day</span>
 <h1>Find your duck</h1>
-<p class="sub">Your ducks are waiting at your seat. Use them to vote on pillars, mark the course map, and pick meeting times.</p>
+<p class="sub">Your ducks are waiting at your seat. Write your ideas on them, vote with them, and pick meeting times.</p>
 <div class="flock">{flock}</div>
 <div class="spares"><b>Spares for guests</b>{spare}</div>
 {foot("11pt")}
